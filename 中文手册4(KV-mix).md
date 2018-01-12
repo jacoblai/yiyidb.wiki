@@ -2,7 +2,7 @@
 
 ## 写入 raw
 ```
-//参数1 分组名
+//参数1 表名
 //参数2 字段名
 //参数3 值 
 //参数4 ttl
@@ -15,12 +15,12 @@ kv.PutMix( "jac", "testke", []byte("testk3563453e"), 0)
 type object struct {
     Value int
 }
-kv.PutObjectMix("jjj","test",object{111}, 0)
+kv.PutObjectMix("jjj","test",object{111}, 0)//表名 字段名 值 ttl
 ```
 
 ## 取出一个
 ```
-//参数1 分组名
+//参数1 表名
 //参数2 字段名
 one, err := kv.GetMix("jac", "testke")
 fmt.Println("one:", string(one))
@@ -28,7 +28,7 @@ fmt.Println("one:", string(one))
 
 ## 以raw读出分组数据
 ```
-all := kv.AllByKVMix("jac")
+all := kv.AllByKVMix("jac")//表名
 if err != nil {
 	panic(err)
 }
@@ -39,7 +39,7 @@ for _, v := range all {
 
 ## 以object读出分组数据
 ```
-all := kv.AllByObjectMix("jjj", o)
+all := kv.AllByObjectMix("jjj", o)//表名 对像
 if err != nil {
 	panic(err)
 }
