@@ -127,28 +127,45 @@ for _, k := range all {
 }
 ```
 
-## all keys and struct by value
+## 返回所有记录，并以struct对象返回
 ```
 type object struct {
-	Value int
+    Value int
 }
 var o object
 all := kv.AllByObject(o)
 for _, v := range all {
-	fmt.Println(string(v.Key), v.Object)
+    fmt.Println(string(v.Key), v.Object)
 }
 ```
 
-## all keys and raw by value
+## 返回所有记录，并以struct对象的json字符串反序列化返回
+```
+type object struct {
+    Value int
+}
+var o object
+all := kv.AllByJson(o)
+for _, v := range all {
+    fmt.Println(string(v.Key), v.Object)
+}
+```
+
+## 返回所有K,V数据
 ```
 all := kv.AllByKV()
 for _, v := range all {
-	fmt.Println(string(v.Key), string(v.Value))
+    fmt.Println(string(v.Key), string(v.Value))
 }
 ```
 
 ## keys start with filter and struct by value
 ```
+//写入数据
+kv.PutObject([]byte("key1"), object{1}, 0)
+kv.PutObject([]byte("key2"), object{2}, 0)
+kv.PutObject([]byte("ke"), object{3}, 0)
+//读取数据
 type object struct {
 	Value int
 }
@@ -162,30 +179,30 @@ for _, v := range all {
 }
 ```
 
-## keys range with filter and struct by value
+## 按key范围取数据
 ```
 type object struct {
-	Value int
+    Value int
 }
 var o object
-all, err := kv.KeyRangeByObject([]byte("minkey"),[]byte("maxkey123"), o)
+all, err := kv.KeyRangeByObject([]byte("ke"),[]byte("key1"), o)
 if err !=nil{
-	fmt.Println(err)
+    fmt.Println(err)
 }
 for _, v := range all {
-	fmt.Println(string(v.Key), v.Object)
+    fmt.Println(string(v.Key), v.Object)
 }
 ```
 
-## keys start with 
+## 按key开始位返回后续所有数据
 ```
-searchkeys := kv.KeyStart([]byte("hello1"))
+searchkeys := kv.KeyStart([]byte("ke"))
 for _, v := range all {
-	fmt.Println(string(v.Key), string(v.Value))
+    fmt.Println(string(v.Key), string(v.Value))
 }
 ```
 
-## keys range with
+## 以时间范围查询数据示例
 ```
 randkeys, err := kv.KeyRange([]byte("2017-06-01T01:01:01"), []byte("2017-07-01T01:01:01"))
 if err !=nil{
