@@ -7,18 +7,17 @@
 * 支持 TTL 超时自动删除及通知事件
 * 支持嵌入式设备OpenWrt等系统 (ARM/MIPS)
 
-## More sameple code in project *_test.go files
+## 更新示例代码在项目中的 *_test.go 文件中
 
-## Perfromace 
-## Enqueue or insert kv list bench test
+## 性能 
+## 插入队列压力测试
 300,000	      5865ns/op	     516B/op	       9allocs/op
-## Dequeue or get kv list bench test
+## 取出队列压力测试
 200,000	     14379ns/op	    1119B/op	      20allocs/op
 
-## Authors
-
+## 作者
 @jacoblai
 
-## Thanks
+## 感谢
 
 * syndtr, github.com/syndtr/goleveldb
