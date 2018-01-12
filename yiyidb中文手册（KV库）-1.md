@@ -11,12 +11,13 @@ if err != nil {
 	panic(err)
 }
 //创建或重打开数据库
-//参数1 数据库位置, 
-//参数2 是否开启ttl,当开启ttl后put操作的ttl才会生效
-kv, err := yiyidb.OpenKvdb(dir + "/kvdata", true) 
+//参数1 数据库路径,
+//参数2 是否开启同库数据分组(chan库开启标识) 
+//参数3 是否开启ttl自动删除记录,当开启ttl后put操作的ttl才会生效
+//参数4 数据碰测优化，输入可能出现key的最大长度
+kv, err := OpenKvdb(dir, false, false, 10)
 if err != nil {
-	fmt.Println(err)
-	return
+	panic(err)
 }
 defer kv.Close()
 ```
@@ -27,7 +28,7 @@ kv.OnExpirse = func(key, value []byte) {
 }
 ```
 
-## 插入一条记录，(当重复Put同key时操作等同于列新内容操作)
+## 插入一条记录，(当重复Put同key时操作等同于更新内容操作)
 ```
 kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永不超时
 ```
