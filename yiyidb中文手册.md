@@ -20,7 +20,9 @@ if err != nil {
 	panic(err)
 }
 //创建或重打开数据库
-kv, err := yiyidb.OpenKvdb(dir + "/kvdata", true) //数据库位置, 是否开启ttl,当开启ttl后put操作的ttl才会生效
+//参数1 数据库位置, 
+//参数2 是否开启ttl,当开启ttl后put操作的ttl才会生效
+kv, err := yiyidb.OpenKvdb(dir + "/kvdata", true) 
 if err != nil {
 	fmt.Println(err)
 	return
@@ -39,17 +41,33 @@ kv.OnExpirse = func(key, value []byte) {
 kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永不超时
 ```
 
-## insert One key value data TTL 3 seconds expirse auto delete
+## 插入一条记录并设置3秒后超时自动删除
 ```
 kv.Put([]byte("hello1"), []byte("hello value"), 3)
 ```
 
-## set an exists key enable TTL 8 seconds expirse auto delete
+## 插入一条struct对象记录
+```
+type object struct {
+    Value int
+}
+kv.PutObject([]byte("testkey"), object{1}, 0)
+```
+
+## 插入一条struct对象以json字符串保存记录
+```
+type object struct {
+    Value int
+}
+kv.PutJson([]byte("testkey"), object{1}, 0)
+```
+
+## 设置一条已存在记录并8秒后超时自动删除
 ```
 kv.SetTTL([]byte("hello1"), 8)
 ```
 
-## batch operation
+## 操量操作（事务） Op为put时操作插入或更新，Op为del时操作删除
 ```
 items := make([]BatItem,0)
 for i := 1; i < 5; i++ {
@@ -73,19 +91,39 @@ for i := 1; i < 5; i++ {
 kv.BatPutOrDel(&items)
 ```
 
-## get data
+## 指定key取一条记录
 ```
 vaule, err := kv.Get([]byte("hello1"))
 if err != nil {
-		fmt.Println(err)
+    fmt.Println(err)
 }
 ```
 
-## all keys
+## 指定key取一条记录, 按struct对象返回
+```
+var o object
+v, err := kv.GetObject([]byte("hello1"), o)
+if err != nil {
+    fmt.Println(err)
+}
+fmt.Println(string(v.Key), v.Object)
+```
+
+## 指定key取一条记录, 按struct对象json字符串保存的记录返回
+```
+var o object
+v, err := kv.GetJson([]byte("hello1"), o)
+if err != nil {
+    fmt.Println(err)
+}
+fmt.Println(string(v.Key), v.Object)
+```
+
+## 返回全库的Key数据
 ```
 all := kv.AllKeys()
 for _, k := range all {
-	fmt.Println(k)
+    fmt.Println(k)
 }
 ```
 
