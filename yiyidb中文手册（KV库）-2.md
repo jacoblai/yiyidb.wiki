@@ -3,8 +3,10 @@
 type obj struct {
     Value int
 }
-//插入单条记录
-kv.PutObject([]byte("testkey"), obj{1}, 0)
+//插入测试
+kv.PutObject([]byte("key1"), obj{1}, 0)
+kv.PutObject([]byte("key2"), obj{2}, 0)
+kv.PutObject([]byte("ke"), obj{3}, 0)
 ```
 
 ## 指定key取一条记录, 按struct对象返回
@@ -27,10 +29,6 @@ for _, v := range all {
 ```
 ## 按key开始过滤返回
 ```
-//插入测试
-kv.PutObject([]byte("key1"), obj{1}, 0)
-kv.PutObject([]byte("key2"), obj{2}, 0)
-kv.PutObject([]byte("ke"), obj{3}, 0)
 //读取数据
 all, err := kv.KeyStartByObject([]byte("key"), out)
 if err !=nil{
