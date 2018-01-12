@@ -26,7 +26,7 @@ one, err := kv.GetMix("jac", "testke")
 fmt.Println("one:", string(one))
 ```
 
-## 以raw读出分组数据
+## 以raw读出表数据
 ```
 all := kv.AllByKVMix("jac")//表名
 if err != nil {
@@ -37,7 +37,7 @@ for _, v := range all {
 }
 ```
 
-## 以object读出分组数据
+## 以object读出表数据
 ```
 all := kv.AllByObjectMix("jjj", o)//表名 对像
 if err != nil {
@@ -48,12 +48,12 @@ for _, v := range all {
 }
 ``` 
 
-## 删除指定分组的指定字段
+## 删除指定表的指定字段
 ```
 kv.DelColMix("jac", "testkey1")
 ```
 
-## 删除整个分组所有数据
+## 删除整个表所有数据
 ```
 kv.DelMix("jac")
 ```
