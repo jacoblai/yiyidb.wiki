@@ -42,13 +42,7 @@ kv.Put([]byte("hello1"), []byte("hello value"), 3)
 kv.Del([]byte("hello1"))
 ```
 
-## 插入一条struct对象以json字符串保存记录
-```
-type object struct {
-    Value int
-}
-kv.PutJson([]byte("testkey"), object{1}, 0)
-```
+
 
 ## 设置一条已存在记录并8秒后超时自动删除
 ```
@@ -89,15 +83,6 @@ if err != nil {
 
 
 
-## 指定key取一条记录, 按struct对象json字符串保存的记录返回
-```
-var o object
-v, err := kv.GetJson([]byte("hello1"), o)
-if err != nil {
-    fmt.Println(err)
-}
-fmt.Println(string(v.Key), v.Object)
-```
 
 ## 返回全库的Key数据
 ```
@@ -109,17 +94,6 @@ for _, k := range all {
 
 
 
-## 返回所有记录，并以struct对象的json字符串反序列化返回
-```
-type object struct {
-    Value int
-}
-var o object
-all := kv.AllByJson(o)
-for _, v := range all {
-    fmt.Println(string(v.Key), v.Object)
-}
-```
 
 ## 返回所有K,V数据
 ```
