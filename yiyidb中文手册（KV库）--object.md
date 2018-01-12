@@ -1,4 +1,4 @@
-## 以struct对象的相关操作
+## struct对象的相关操作
 ```
 type obj struct {
     Value int
@@ -9,7 +9,7 @@ kv.PutObject([]byte("key2"), obj{2}, 0)
 kv.PutObject([]byte("ke"), obj{3}, 0)
 ```
 
-## 指定key取一条记录, 按struct对象返回
+## 指定key取一条记录
 ```
 var out obj
 v, err := kv.GetObject([]byte("testkey"), out)
@@ -20,13 +20,14 @@ if err != nil {
 fmt.Println(string(v.Key), v.Object.(obj))
 ```
 
-## 返回所有记录，并以struct对象返回
+## 返回所有记录
 ```
 all := kv.AllByObject(out)
 for _, v := range all {
     fmt.Println(string(v.Key), v.Object.(obj))
 }
 ```
+
 ## 按key开始过滤返回
 ```
 //读取数据
