@@ -36,7 +36,7 @@ kv.OnExpirse = func(key, value []byte) {
 }
 ```
 
-## 插入一条记录
+## 插入一条记录，(当重复Put同key时操作等同于列新内容操作)
 ```
 kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永不超时
 ```
@@ -46,12 +46,47 @@ kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永
 kv.Put([]byte("hello1"), []byte("hello value"), 3)
 ```
 
-## 插入一条struct对象记录
+## 删除一条记录
 ```
-type object struct {
+kv.Del([]byte("hello1"))
+```
+
+## 以struct对象的相关操作
+```
+type obj struct {
     Value int
 }
-kv.PutObject([]byte("testkey"), object{1}, 0)
+//插入单条记录
+kv.PutObject([]byte("testkey"), obj{1}, 0)
+
+//指定key取一条记录, 按struct对象返回
+var out obj
+v, err := kv.GetObject([]byte("testkey"), out)
+if err != nil {
+    fmt.Println(err)
+}
+//此时需要用v.object属性
+fmt.Println(string(v.Key), v.Object.(obj))
+
+//返回所有记录，并以struct对象返回
+all := kv.AllByObject(out)
+for _, v := range all {
+    fmt.Println(string(v.Key), v.Object.(obj))
+}
+
+//按key开始过滤返回
+//插入测试
+kv.PutObject([]byte("key1"), obj{1}, 0)
+kv.PutObject([]byte("key2"), obj{2}, 0)
+kv.PutObject([]byte("ke"), obj{3}, 0)
+//读取数据
+all, err := kv.KeyStartByObject([]byte("key"), o)
+if err !=nil{
+	fmt.Println(err)
+}
+for _, v := range all {
+	fmt.Println(string(v.Key), v.Object.(obj))
+}
 ```
 
 ## 插入一条struct对象以json字符串保存记录
@@ -99,15 +134,7 @@ if err != nil {
 }
 ```
 
-## 指定key取一条记录, 按struct对象返回
-```
-var o object
-v, err := kv.GetObject([]byte("hello1"), o)
-if err != nil {
-    fmt.Println(err)
-}
-fmt.Println(string(v.Key), v.Object)
-```
+
 
 ## 指定key取一条记录, 按struct对象json字符串保存的记录返回
 ```
@@ -127,17 +154,7 @@ for _, k := range all {
 }
 ```
 
-## 返回所有记录，并以struct对象返回
-```
-type object struct {
-    Value int
-}
-var o object
-all := kv.AllByObject(o)
-for _, v := range all {
-    fmt.Println(string(v.Key), v.Object)
-}
-```
+
 
 ## 返回所有记录，并以struct对象的json字符串反序列化返回
 ```
@@ -156,26 +173,6 @@ for _, v := range all {
 all := kv.AllByKV()
 for _, v := range all {
     fmt.Println(string(v.Key), string(v.Value))
-}
-```
-
-## keys start with filter and struct by value
-```
-//写入数据
-kv.PutObject([]byte("key1"), object{1}, 0)
-kv.PutObject([]byte("key2"), object{2}, 0)
-kv.PutObject([]byte("ke"), object{3}, 0)
-//读取数据
-type object struct {
-	Value int
-}
-var o object
-all, err := kv.KeyStartByObject([]byte("key"), o)
-if err !=nil{
-	fmt.Println(err)
-}
-for _, v := range all {
-	fmt.Println(string(v.Key), v.Object)
 }
 ```
 
@@ -203,17 +200,6 @@ for _, v := range all {
 ```
 
 ## 以时间范围查询数据示例
-```
-randkeys, err := kv.KeyRange([]byte("2017-06-01T01:01:01"), []byte("2017-07-01T01:01:01"))
-if err !=nil{
-	fmt.Println(err)
-}
-for _, v := range all {
-	fmt.Println(string(v.Key), string(v.Value))
-}
-```
-
-## 删除记录
 ```
 randkeys, err := kv.KeyRange([]byte("2017-06-01T01:01:01"), []byte("2017-07-01T01:01:01"))
 if err !=nil{
