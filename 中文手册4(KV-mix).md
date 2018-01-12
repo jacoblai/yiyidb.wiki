@@ -1,0 +1,49 @@
+## MIX 设计是基于原KV库只有单维度存储方式，从而缺失了二维度的存储方式，所以MIX式库被设计出来
+
+## 写入 raw
+```
+//参数1 分组名
+//参数2 字段名
+//参数3 值 
+//参数4 ttl
+kv.PutMix( "jac", "testkey1", []byte("testkey1"), 0)
+kv.PutMix( "jac", "testkey22", []byte("testkey22"), 0)
+kv.PutMix( "jac", "testke", []byte("testk3563453e"), 0)
+```
+## 写入object
+```
+type object struct {
+    Value int
+}
+kv.PutObjectMix("jjj","test",object{111}, 0)
+```
+
+## 取出一个
+```
+//参数1 分组名
+//参数2 字段名
+one, err := kv.GetMix("jac", "testke")
+fmt.Println("one:", string(one))
+```
+
+## 以raw读出分组数据
+```
+all := kv.AllByKVMix("jac")
+if err != nil {
+	panic(err)
+}
+for _, v := range all {
+	fmt.Println(string(v.Key), string(v.Value))
+}
+```
+
+## 以object读出分组数据
+```
+all := kv.AllByObjectMix("jjj", o)
+if err != nil {
+	panic(err)
+}
+for _, v := range all {
+	fmt.Println(string(v.Key), v.Object)
+}
+``` 
