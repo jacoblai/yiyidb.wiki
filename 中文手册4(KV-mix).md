@@ -47,3 +47,13 @@ for _, v := range all {
 	fmt.Println(string(v.Key), v.Object)
 }
 ``` 
+
+## 删除指定分组的指定字段
+```
+kv.DelColMix("jac", "testkey1")
+```
+
+## 删除整个分组所有数据
+```
+kv.DelMix("jac")
+```
