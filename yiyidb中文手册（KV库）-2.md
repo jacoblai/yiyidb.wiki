@@ -32,11 +32,22 @@ kv.PutObject([]byte("key1"), obj{1}, 0)
 kv.PutObject([]byte("key2"), obj{2}, 0)
 kv.PutObject([]byte("ke"), obj{3}, 0)
 //读取数据
-all, err := kv.KeyStartByObject([]byte("key"), o)
+all, err := kv.KeyStartByObject([]byte("key"), out)
 if err !=nil{
 	fmt.Println(err)
 }
 for _, v := range all {
 	fmt.Println(string(v.Key), v.Object.(obj))
+}
+```
+
+## 按key范围取数据
+```
+all, err := kv.KeyRangeByObject([]byte("ke"),[]byte("key1"), out)
+if err !=nil{
+    fmt.Println(err)
+}
+for _, v := range all {
+    fmt.Println(string(v.Key), v.Object.(obj))
 }
 ```
