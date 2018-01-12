@@ -37,16 +37,14 @@ kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永
 kv.Put([]byte("hello1"), []byte("hello value"), 3)
 ```
 
-## 删除一条记录
-```
-kv.Del([]byte("hello1"))
-```
-
-
-
 ## 设置一条已存在记录并8秒后超时自动删除
 ```
 kv.SetTTL([]byte("hello1"), 8)
+```
+
+## 删除一条记录
+```
+kv.Del([]byte("hello1"))
 ```
 
 ## 操量操作（事务） Op为put时操作插入或更新，Op为del时操作删除
@@ -81,9 +79,6 @@ if err != nil {
 }
 ```
 
-
-
-
 ## 返回全库的Key数据
 ```
 all := kv.AllKeys()
@@ -92,29 +87,11 @@ for _, k := range all {
 }
 ```
 
-
-
-
 ## 返回所有K,V数据
 ```
 all := kv.AllByKV()
 for _, v := range all {
     fmt.Println(string(v.Key), string(v.Value))
-}
-```
-
-## 按key范围取数据
-```
-type object struct {
-    Value int
-}
-var o object
-all, err := kv.KeyRangeByObject([]byte("ke"),[]byte("key1"), o)
-if err !=nil{
-    fmt.Println(err)
-}
-for _, v := range all {
-    fmt.Println(string(v.Key), v.Object)
 }
 ```
 
