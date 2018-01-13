@@ -10,18 +10,6 @@ kv.PutMix( "jac", "testkey1", []byte("testkey1"), 0)
 kv.PutMix( "jac", "testkey22", []byte("testkey22"), 0)
 kv.PutMix( "jac", "testke", []byte("testk3563453e"), 0)
 ```
-## 写入及取出object
-```
-type object struct {
-    Value int
-}
-//写入
-kv.PutObjectMix("jjj","test",object{111}, 0)//表名 字段名 值 ttl
-//取出
-var obj object
-kv.GetObjectMix("jjj","test",&obj)/表名 字段名
-fmt.Println(obj.Value)
-```
 
 ## 取出一个
 ```
@@ -40,6 +28,19 @@ if err != nil {
 for _, v := range all {
 	fmt.Println(string(v.Key), string(v.Value))
 }
+```
+
+## 写入及取出object
+```
+type object struct {
+    Value int
+}
+//写入
+kv.PutObjectMix("jjj","test",object{111}, 0)//表名 字段名 值 ttl
+//取出
+var obj object
+kv.GetObjectMix("jjj","test",&obj)/表名 字段名
+fmt.Println(obj.Value)
 ```
 
 ## 以object读出表数据
