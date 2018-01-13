@@ -7,6 +7,13 @@
 * 支持 TTL 超时自动删除及通知事件
 * 支持嵌入式设备OpenWrt等系统 (ARM/MIPS)
 
+## 快速上手
+
+## 插入一条记录，(当重复Put同key时操作等同于更新内容操作)
+```
+kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永不超时
+```
+
 ## 更新示例代码在项目中的 *_test.go 文件中
 
 ## 性能 
