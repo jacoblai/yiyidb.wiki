@@ -8,6 +8,33 @@
 * 支持嵌入式设备OpenWrt等系统 (ARM/MIPS)
 
 ## 快速上手
+```
+import "github.com/jacoblai/yiyidb"
+```
+## 重打开或创建一个数据库
+```
+//取到当前程序所在物理位置
+dir, err := filepath.Abs(filepath.Dir(os.Args[0]))
+if err != nil {
+	panic(err)
+}
+//创建或重打开数据库
+//参数1 数据库路径,
+//参数2 是否开启同库数据分组(chan库开启标识) 
+//参数3 是否开启ttl自动删除记录,当开启ttl后put操作的ttl才会生效
+//参数4 数据碰测优化，输入可能出现key的最大长度
+kv, err := yiyidb.OpenKvdb(dir, false, false, 10)
+if err != nil {
+	panic(err)
+}
+defer kv.Close()
+```
+## 注册当TTL超时删除事件通知
+```
+kv.OnExpirse = func(key, value []byte) {
+   fmt.Println("exp:", string(key), string(value))
+}
+```
 
 ## 插入一条记录，(当重复Put同key时操作等同于更新内容操作)
 ```
