@@ -19,6 +19,15 @@ one, err := kv.GetMix("jac", "testke")
 fmt.Println("one:", string(one))
 ```
 
+## 查询指定表的字段是否存在
+```
+//参数1 表名
+//参数2 字段名
+if kv.ExistsMix("jac", "testke") {
+ fmt.Println("Exists")
+}
+```
+
 ## 以raw读出表数据
 ```
 all := kv.AllByKVMix("jac")//表名
