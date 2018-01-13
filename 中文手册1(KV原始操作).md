@@ -115,4 +115,25 @@ for _, v := range all {
 	fmt.Println(string(v.Key), string(v.Value))
 }
 ```
-
+## 匹配正则表达式为开头的数据
+```
+//插入模拟数据
+topics := []string{"foo/bar/baz",
+	"foo/jhg/baz",
+	"foo/uyt/kkk",
+	"foo/bar/+",
+	"foo/#",
+	"foo/bar/#",
+	"foo/ytr/#"}
+for _, v := range topics {
+	kv.Put([]byte(v), []byte(v), 0)
+}
+//按key开头匹配正则的数据返回
+all, err := kv.RegexpKeys(`foo/((?:[^/#+]+/)*)`)
+if err != nil {
+	t.Error(err)
+}
+for _, v := range all {
+	fmt.Println(v)
+}
+```
