@@ -40,6 +40,15 @@ kv.OnExpirse = func(key, value []byte) {
 ```
 kv.Put([]byte("hello1"), []byte("hello value"), 0)//key值，value值， 0为永不超时
 ```
+## 设置一条已存在记录并8秒后超时自动删除
+```
+kv.SetTTL([]byte("hello1"), 8)
+```
+
+## 删除一条记录
+```
+kv.Del([]byte("hello1"))
+```
 
 ## 更新示例代码在项目中的 *_test.go 文件中
 
