@@ -41,16 +41,13 @@ kv.PutObjectMix("jjj","test",object{111}, 0)//表名 字段名 值 ttl
 var obj object
 kv.GetObjectMix("jjj","test",&obj)/表名 字段名
 fmt.Println(obj.Value)
-```
-
-## 以object读出表数据
-```
-all := kv.AllByObjectMix("jjj", o)//表名 对像
+//以object读出表数据
+all := kv.AllByObjectMix("jjj", obj)//表名 对像
 if err != nil {
 	panic(err)
 }
 for _, v := range all {
-	fmt.Println(string(v.Key), v.Object)
+	fmt.Println(string(v.Key), v.Object.(object))
 }
 ``` 
 
